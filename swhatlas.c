@@ -52,7 +52,8 @@ int swh_atlas_connect(const char* path)
         return 1;
     if (x < 0)
         return 1;
-    x = sqlite3_open(p, &_swh_atlas_cnx);
+    x = sqlite3_open_v2(p, &_swh_atlas_cnx,
+            SQLITE_OPEN_READONLY|SQLITE_OPEN_URI, NULL);
     if (x != SQLITE_OK)
         return 1;
     return 0;

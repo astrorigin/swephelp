@@ -211,7 +211,9 @@ int swh_db_connect(const char* path,
         return 4;
     }
     // initiate connection
-    if (sqlite3_open(str, &_swh_db_cnx) != SQLITE_OK) {
+    if (sqlite3_open_v2(str, &_swh_db_cnx,
+            SQLITE_OPEN_READWRITE|SQLITE_OPEN_CREATE|SQLITE_OPEN_URI,
+            NULL) != SQLITE_OK) {
         memset(err, 0, 512);
         snprintf(err, 511, "unable to connect to database (%s)", fpath);
         return 5;
